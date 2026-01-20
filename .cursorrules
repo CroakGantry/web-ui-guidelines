@@ -1,0 +1,101 @@
+# Cursor Rules
+
+## Guidelines Reference
+All development on this project MUST follow the UI/UX guidelines defined in `AGENTS.md`. Refer to that file for comprehensive rules covering accessibility, performance, design, and user experience.
+
+## Key Principles
+
+### Accessibility (MUST)
+- Full keyboard support per WAI-ARIA APG patterns
+- Visible focus rings (`:focus-visible`) on all interactive elements
+- Proper focus management (trap, move, return) per APG patterns
+- NEVER use `outline: none` without visible focus replacement
+- Semantic HTML (`button`, `a`, `label`, `table`) before ARIA
+- Proper ARIA labels and accessible names for all interactive elements
+- "Skip to content" link and proper heading hierarchy (`<h1>`–`<h6>`)
+- `scroll-margin-top` on headings for smooth anchor navigation
+
+### Forms (MUST)
+- Mobile `<input>` font-size ≥16px to prevent iOS zoom
+- Hydration-safe inputs (use `defaultValue` or controlled with `onChange`)
+- NEVER block paste in inputs
+- Inline validation with `aria-live` regions
+- Loading buttons show spinner and keep original label
+- Errors inline next to fields; focus first error on submit
+- Proper `autocomplete` + meaningful `name` attributes
+- Correct `type` and `inputmode` attributes
+- Support password managers and allow pasting codes
+- Trim values to handle trailing spaces
+- No dead zones on checkboxes/radios; label+control share hit target
+
+### Targets & Input (MUST)
+- Hit targets ≥24px (mobile ≥44px); expand hit area if visual <24px
+- NEVER disable browser zoom (`user-scalable=no`, `maximum-scale=1`)
+- `touch-action: manipulation` to prevent double-tap zoom
+- Set `-webkit-tap-highlight-color` to match design
+
+### Navigation (MUST)
+- Links use `<a>` or `<Link>` for navigation (support Cmd/Ctrl/middle-click)
+- NEVER use `<div onClick>` for navigation
+- URL reflects state (deep-link filters/tabs/pagination)
+- Back/Forward restores scroll position
+
+### Animation (MUST)
+- Honor `prefers-reduced-motion` (provide reduced variant or disable)
+- Prefer CSS > Web Animations API > JS libraries
+- Animate compositor-friendly props (`transform`, `opacity`) only
+- NEVER animate layout props (`top`, `left`, `width`, `height`)
+- NEVER use `transition: all`—list properties explicitly
+- Animations must be interruptible and input-driven (no autoplay)
+- Correct `transform-origin` for natural motion
+
+### Layout (MUST)
+- Verify mobile, laptop, ultra-wide (simulate ultra-wide at 50% zoom)
+- Respect safe areas (`env(safe-area-inset-*)`)
+- Avoid unwanted scrollbars; fix overflows
+- Prefer Flex/grid over JS measurement for layout
+- Deliberate alignment to grid/baseline/edges
+
+### Content & Accessibility (MUST)
+- `<title>` matches current context
+- Use `…` character (not `...`)
+- Curly quotes (" ") for proper typography
+- `font-variant-numeric: tabular-nums` for number comparisons
+- Redundant status cues (not color-only); icons have text labels
+- Locale-aware dates/times/numbers (`Intl.DateTimeFormat`, `Intl.NumberFormat`)
+- Text containers handle long content (`truncate`, `line-clamp-*`, `break-words`)
+- Flex children need `min-w-0` to allow truncation
+- Handle empty states gracefully
+
+### Performance (MUST)
+- Track and minimize re-renders
+- Batch layout reads/writes; avoid reflows/repaints
+- Mutations (`POST`/`PATCH`/`DELETE`) target <500ms
+- Preload above-fold images; lazy-load the rest
+- Explicit image dimensions to prevent CLS
+- Virtualize large lists (>50 items)
+- Prefer uncontrolled inputs; controlled inputs cheap per keystroke
+
+### Dark Mode & Theming (MUST)
+- `color-scheme: dark` on `<html>` for dark themes
+- `<meta name="theme-color">` matches page background
+- Native `<select>`: explicit `background-color` and `color` (Windows fix)
+
+### Design (MUST)
+- Meet contrast—prefer APCA over WCAG 2
+- Increase contrast on `:hover`/`:active`/`:focus`
+- Layered shadows (ambient + direct)
+- Crisp edges via semi-transparent borders + shadows
+- Nested radii: child ≤ parent; concentric
+
+### Hydration (MUST)
+- Inputs with `value` need `onChange` (or use `defaultValue`)
+- Guard date/time rendering against hydration mismatch
+
+## Implementation Details
+- Framework: React 18+ with Vite
+- Styling: Tailwind CSS with dark mode support (`class` strategy)
+- TypeScript for type safety
+- All components must be accessible, performant, and follow the guidelines above
+
+When building features, always reference the specific guidelines in `AGENTS.md` for the relevant interaction pattern. When in doubt, prioritize accessibility and user experience.
